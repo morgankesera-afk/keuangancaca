@@ -1,0 +1,659 @@
+
+<h2 class="sr-only">Dashboard Buku Keuangan Pintar Caca mode gelap — kelola uang saku, tabungan, dan target impian</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.dkapp{font-family:var(--font-sans);background:#15132B;border-radius:20px;overflow:hidden}
+.dk-sidebar{width:230px;background:#1C1A3A;border-right:1px solid #322F5C;padding:1.1rem 0;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.dk-logo{padding:0.5rem 1.1rem 1.1rem;border-bottom:1px solid #322F5C;margin-bottom:0.6rem}
+.dk-logo-emoji{font-size:30px;margin-bottom:6px}
+.dk-logo-title{font-size:18px;font-weight:500;color:#F4F2FF}
+.dk-logo-sub{font-size:14px;color:#A9A3E8;margin-top:3px}
+.dk-nav{display:flex;align-items:center;gap:12px;padding:13px 1.1rem;cursor:pointer;font-size:16px;color:#C7C2EE;background:none;border:none;width:100%;text-align:left;border-radius:0;transition:background .15s,color .15s}
+.dk-nav:hover{background:#262356;color:#fff}
+.dk-nav.active{background:#7F77DD;color:#1C1A3A;font-weight:500}
+.dk-nav i{font-size:21px;width:22px}
+.dk-layout{display:flex;min-height:600px}
+.dk-main{flex:1;padding:1.75rem;overflow-x:hidden}
+.dk-page{display:none}
+.dk-page.active{display:block}
+.dk-greet h1{font-size:28px;font-weight:500;color:#fff}
+.dk-greet p{font-size:16px;color:#A9A3E8;margin-top:6px}
+.dk-greet{margin-bottom:1.75rem}
+.dk-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:1.75rem}
+.dk-kpi{border-radius:18px;padding:1.25rem 1.4rem}
+.dk-kpi-label{font-size:14px;font-weight:500;margin-bottom:8px;opacity:0.85}
+.dk-kpi-value{font-size:26px;font-weight:500}
+.dk-status{border-radius:18px;padding:16px 1.4rem;margin-bottom:1.75rem;font-size:18px;font-weight:500;display:flex;align-items:center;gap:10px}
+.dk-charts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.1rem;margin-bottom:1.75rem}
+.dk-chart-card{background:#1C1A3A;border:1px solid #322F5C;border-radius:18px;padding:1.25rem 1.4rem}
+.dk-chart-title{font-size:16px;font-weight:500;color:#E3E0FF;margin-bottom:14px}
+.dk-progress-label{display:flex;justify-content:space-between;font-size:15px;color:#C7C2EE;margin-bottom:8px;font-weight:500}
+.dk-progress-track{height:16px;background:#262356;border-radius:99px;overflow:hidden}
+.dk-progress-fill{height:100%;border-radius:99px;transition:width .4s}
+.dk-table-wrap{background:#1C1A3A;border:1px solid #322F5C;border-radius:18px;overflow:hidden}
+.dk-toolbar{padding:14px 1.1rem;display:flex;gap:10px;border-bottom:1px solid #322F5C;flex-wrap:wrap;align-items:center}
+.dk-toolbar input,.dk-toolbar select{font-size:15px;padding:9px 12px;border:1px solid #3C3870;border-radius:10px;background:#15132B;color:#F4F2FF;width:auto}
+.dk-toolbar input::placeholder{color:#7E78B8}
+table.dk-table{width:100%;border-collapse:collapse;font-size:15px}
+.dk-table th{padding:13px 14px;text-align:left;font-size:14px;font-weight:500;color:#A9A3E8;border-bottom:1px solid #322F5C;background:#211F45}
+.dk-table td{padding:13px 14px;border-bottom:1px solid #2A2752;color:#F4F2FF}
+.dk-table tr:last-child td{border-bottom:none}
+.dk-table tr:hover td{background:#211F45}
+.dk-btn-icon{background:none;border:none;cursor:pointer;padding:6px;border-radius:10px;color:#A9A3E8;font-size:19px}
+.dk-btn-icon:hover{background:#322F5C;color:#fff}
+.dk-btn-primary{background:#7F77DD;color:#1C1A3A;border:none;border-radius:12px;padding:11px 20px;font-size:16px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px}
+.dk-btn-primary:hover{background:#9A93EA}
+.dk-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;display:flex;align-items:center;justify-content:center}
+.dk-modal{background:#1C1A3A;border:1px solid #322F5C;border-radius:18px;padding:1.75rem;width:360px;max-width:95vw}
+.dk-modal h3{font-size:20px;font-weight:500;margin-bottom:1.25rem;color:#fff}
+.dk-fg{margin-bottom:14px}
+.dk-fg label{display:block;font-size:14px;color:#A9A3E8;margin-bottom:6px;font-weight:500}
+.dk-fg input,.dk-fg select{width:100%;padding:11px 12px;border:1px solid #3C3870;border-radius:10px;background:#15132B;color:#F4F2FF;font-size:16px}
+.dk-modal-actions{display:flex;gap:10px;margin-top:1.25rem;justify-content:flex-end}
+.dk-btn-cancel{background:none;border:1px solid #3C3870;border-radius:12px;padding:11px 18px;font-size:16px;cursor:pointer;color:#C7C2EE}
+.dk-target-card{background:#1C1A3A;border:1px solid #322F5C;border-radius:18px;padding:1.4rem;margin-bottom:1.1rem}
+.dk-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;font-size:14px;font-weight:500}
+.dk-pagination{display:flex;align-items:center;gap:10px;padding:13px 1.1rem;border-top:1px solid #322F5C;font-size:15px;color:#A9A3E8}
+.dk-page-btn{background:none;border:1px solid #3C3870;border-radius:10px;padding:6px 14px;cursor:pointer;font-size:15px;color:#F4F2FF}
+.dk-page-btn:disabled{opacity:.35;cursor:default}
+.dk-login-wrap{min-height:600px;display:flex;align-items:center;justify-content:center;background:#15132B;border-radius:20px}
+.dk-login-card{background:#1C1A3A;border:1px solid #322F5C;border-radius:20px;padding:2.25rem;width:360px}
+.dk-login-head{text-align:center;margin-bottom:1.75rem}
+.dk-login-icon{font-size:46px;margin-bottom:10px}
+.dk-login-head h2{font-size:22px;font-weight:500;color:#fff}
+.dk-login-head p{font-size:15px;color:#A9A3E8;margin-top:6px}
+.dk-error{background:#3D1E2C;color:#F5A4C0;padding:11px 14px;border-radius:12px;font-size:15px;margin-bottom:14px}
+.dk-hint{font-size:13px;color:#7E78B8;margin-bottom:14px}
+.amt-pos{color:#A7E08B;font-weight:500}
+.amt-neg{color:#F5A4A4;font-weight:500}
+.dk-chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:500}
+.dk-chip.sav{background:#322F5C;color:#C7C2EE}
+</style>
+
+<div class="dkapp">
+
+<div id="dkLoginPage" class="dk-login-wrap">
+  <div class="dk-login-card">
+    <div class="dk-login-head">
+      <div class="dk-login-icon">🌟</div>
+      <h2>Buku Keuangan Pintarmu</h2>
+      <p>Masuk untuk mulai belajar mengelola uang</p>
+    </div>
+    <div id="dkLoginError" class="dk-error" style="display:none"></div>
+    <div class="dk-fg">
+      <label>Nama pengguna</label>
+      <input id="dkLoginUser" type="text" placeholder="caca atau admin" value="caca">
+    </div>
+    <div class="dk-fg">
+      <label>Password</label>
+      <input id="dkLoginPass" type="password" placeholder="••••••" value="12345">
+    </div>
+    <p class="dk-hint">Petunjuk: caca/12345 atau admin/admin123</p>
+    <button class="dk-btn-primary" onclick="dkLogin()" style="width:100%;justify-content:center">
+      <i class="ti ti-login" aria-hidden="true"></i> Masuk
+    </button>
+  </div>
+</div>
+
+<div id="dkAppWrap" style="display:none">
+  <div class="dk-layout">
+    <div class="dk-sidebar">
+      <div class="dk-logo">
+        <div class="dk-logo-emoji">🌟</div>
+        <div class="dk-logo-title">Keuangan Pintar</div>
+        <div class="dk-logo-sub" id="dkSidebarUser">Halo, Caca!</div>
+      </div>
+      <button class="dk-nav active" onclick="dkShowPage('dkDashboard',this)">
+        <i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard
+      </button>
+      <button class="dk-nav" onclick="dkShowPage('dkArusPage',this)">
+        <i class="ti ti-arrows-exchange" aria-hidden="true"></i> Arus Keuangan
+      </button>
+      <button class="dk-nav" onclick="dkShowPage('dkTabunganPage',this)">
+        <i class="ti ti-pig-money" aria-hidden="true"></i> Tabungan
+      </button>
+      <button class="dk-nav" onclick="dkShowPage('dkTargetPage',this)">
+        <i class="ti ti-target-arrow" aria-hidden="true"></i> Target Impian
+      </button>
+      <div id="dkAdminNav" style="display:none">
+        <button class="dk-nav" onclick="dkShowPage('dkAdminPage',this)">
+          <i class="ti ti-settings" aria-hidden="true"></i> Admin
+        </button>
+      </div>
+      <div style="flex:1"></div>
+      <button class="dk-nav" onclick="dkLogout()" style="color:#A9A3E8">
+        <i class="ti ti-logout" aria-hidden="true"></i> Keluar
+      </button>
+    </div>
+
+    <div class="dk-main">
+      <div id="dkDashboard" class="dk-page active">
+        <div class="dk-greet">
+          <h1 id="dkGreetTitle">Halo Caca 🌟</h1>
+          <p>Selamat datang di Buku Keuangan Pintarmu</p>
+        </div>
+
+        <div class="dk-kpi-grid" id="dkKpiGrid"></div>
+        <div id="dkStatusBar" class="dk-status"></div>
+
+        <div class="dk-charts-grid">
+          <div class="dk-chart-card">
+            <div class="dk-chart-title">Pemasukan vs pengeluaran</div>
+            <div style="position:relative;height:210px"><canvas id="dkBarChart" role="img" aria-label="Bar chart pemasukan vs pengeluaran">Perbandingan pemasukan dan pengeluaran.</canvas></div>
+          </div>
+          <div class="dk-chart-card">
+            <div class="dk-chart-title">Perkembangan saldo</div>
+            <div style="position:relative;height:210px"><canvas id="dkLineChart" role="img" aria-label="Grafik perkembangan saldo">Perkembangan saldo dari waktu ke waktu.</canvas></div>
+          </div>
+          <div class="dk-chart-card">
+            <div class="dk-chart-title">Kategori pengeluaran</div>
+            <div style="position:relative;height:210px"><canvas id="dkPieChart" role="img" aria-label="Pie chart kategori pengeluaran">Distribusi pengeluaran per kategori.</canvas></div>
+          </div>
+          <div class="dk-chart-card">
+            <div class="dk-chart-title">Tabungan per bulan</div>
+            <div style="position:relative;height:190px"><canvas id="dkTabChart" role="img" aria-label="Chart tabungan per bulan">Data tabungan per bulan.</canvas></div>
+          </div>
+        </div>
+
+        <div class="dk-chart-card" style="margin-bottom:1.1rem">
+          <div class="dk-chart-title">Persentase menabung</div>
+          <div id="dkSavingProgress"></div>
+        </div>
+
+        <div style="background:#1C1A3A;border:1px solid #322F5C;border-radius:18px;padding:1.25rem 1.4rem;margin-bottom:1.1rem">
+          <div style="font-size:16px;font-weight:500;color:#E3E0FF;margin-bottom:12px">Prestasiku</div>
+          <div id="dkBadges" style="display:flex;gap:10px;flex-wrap:wrap"></div>
+        </div>
+      </div>
+
+      <div id="dkArusPage" class="dk-page">
+        <div class="dk-greet"><h1>Arus Keuangan</h1><p>Catatan semua pemasukan dan pengeluaran</p></div>
+        <div class="dk-table-wrap">
+          <div class="dk-toolbar">
+            <input id="dkArusSearch" type="text" placeholder="Cari..." oninput="dkRenderArus()" style="flex:1;min-width:130px">
+            <select id="dkArusFilter" onchange="dkRenderArus()">
+              <option value="">Semua jenis</option>
+              <option value="Pemasukan">Pemasukan</option>
+              <option value="Pengeluaran">Pengeluaran</option>
+            </select>
+            <button class="dk-btn-primary" onclick="dkOpenArusModal()">
+              <i class="ti ti-plus" aria-hidden="true"></i> Tambah
+            </button>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="dk-table">
+              <thead><tr><th>Tanggal</th><th>Jenis</th><th>Pengeluaran</th><th>Pemasukan</th><th>Saldo</th><th></th></tr></thead>
+              <tbody id="dkArusTbody"></tbody>
+            </table>
+          </div>
+          <div class="dk-pagination" id="dkArusPagination"></div>
+        </div>
+      </div>
+
+      <div id="dkTabunganPage" class="dk-page">
+        <div class="dk-greet"><h1>Tabungan</h1><p>Catatan uang yang kamu simpan</p></div>
+        <div class="dk-table-wrap">
+          <div class="dk-toolbar">
+            <input id="dkTabSearch" type="text" placeholder="Cari..." oninput="dkRenderTab()" style="flex:1;min-width:130px">
+            <select id="dkTabFilter" onchange="dkRenderTab()"><option value="">Semua bulan</option></select>
+            <button class="dk-btn-primary" onclick="dkOpenTabModal()">
+              <i class="ti ti-plus" aria-hidden="true"></i> Tambah
+            </button>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="dk-table">
+              <thead><tr><th>Bulan</th><th>Jenis</th><th>Nominal</th><th></th></tr></thead>
+              <tbody id="dkTabTbody"></tbody>
+            </table>
+          </div>
+          <div class="dk-pagination" id="dkTabPagination"></div>
+        </div>
+      </div>
+
+      <div id="dkTargetPage" class="dk-page">
+        <div class="dk-greet"><h1>Target impian</h1><p>Tentukan tujuan menabungmu</p></div>
+        <div style="margin-bottom:1.1rem">
+          <button class="dk-btn-primary" onclick="dkOpenTargetModal()">
+            <i class="ti ti-plus" aria-hidden="true"></i> Tambah target
+          </button>
+        </div>
+        <div id="dkTargetList"></div>
+      </div>
+
+      <div id="dkAdminPage" class="dk-page">
+        <div class="dk-greet"><h1>Admin panel</h1><p>Kelola data dan pengguna</p></div>
+        <div class="dk-kpi-grid">
+          <div class="dk-kpi" style="background:#262356"><div class="dk-kpi-label" style="color:#C7C2EE">Total transaksi</div><div class="dk-kpi-value" style="color:#fff" id="dkAdminTotalTx">0</div></div>
+          <div class="dk-kpi" style="background:#262356"><div class="dk-kpi-label" style="color:#C7C2EE">Total tabungan</div><div class="dk-kpi-value" style="color:#fff" id="dkAdminTotalTab">0</div></div>
+          <div class="dk-kpi" style="background:#262356"><div class="dk-kpi-label" style="color:#C7C2EE">Target aktif</div><div class="dk-kpi-value" style="color:#fff" id="dkAdminTotalTarget">0</div></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:1.1rem">
+          <button class="dk-btn-primary" onclick="dkExportData()"><i class="ti ti-download" aria-hidden="true"></i> Export JSON</button>
+          <button class="dk-btn-cancel" onclick="dkResetData()"><i class="ti ti-refresh" aria-hidden="true"></i> Reset ke data awal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="dkArusModal" class="dk-modal-overlay" style="display:none">
+  <div class="dk-modal">
+    <h3 id="dkArusModalTitle">Tambah transaksi</h3>
+    <div class="dk-fg"><label>Tanggal</label><input type="date" id="dkAF_tanggal"></div>
+    <div class="dk-fg"><label>Jenis / keterangan</label><input type="text" id="dkAF_jenis" placeholder="contoh: Makan siang"></div>
+    <div class="dk-fg">
+      <label>Tipe</label>
+      <select id="dkAF_tipe">
+        <option value="Pemasukan">Pemasukan</option>
+        <option value="Pengeluaran">Pengeluaran</option>
+      </select>
+    </div>
+    <div class="dk-fg"><label>Nominal (Rp)</label><input type="number" id="dkAF_nominal" placeholder="50000" min="0"></div>
+    <div class="dk-modal-actions">
+      <button class="dk-btn-cancel" onclick="dkCloseModal('dkArusModal')">Batal</button>
+      <button class="dk-btn-primary" onclick="dkSaveArus()"><i class="ti ti-check" aria-hidden="true"></i> Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div id="dkTabModal" class="dk-modal-overlay" style="display:none">
+  <div class="dk-modal">
+    <h3 id="dkTabModalTitle">Tambah tabungan</h3>
+    <div class="dk-fg"><label>Bulan</label><input type="text" id="dkTF_bulan" placeholder="contoh: Juli"></div>
+    <div class="dk-fg"><label>Jenis</label><input type="text" id="dkTF_jenis" placeholder="contoh: Tabungan dari uang saku"></div>
+    <div class="dk-fg"><label>Nominal (Rp)</label><input type="number" id="dkTF_nominal" placeholder="100000" min="0"></div>
+    <div class="dk-modal-actions">
+      <button class="dk-btn-cancel" onclick="dkCloseModal('dkTabModal')">Batal</button>
+      <button class="dk-btn-primary" onclick="dkSaveTab()"><i class="ti ti-check" aria-hidden="true"></i> Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div id="dkTargetModal" class="dk-modal-overlay" style="display:none">
+  <div class="dk-modal">
+    <h3>Tambah target impian</h3>
+    <div class="dk-fg"><label>Nama barang</label><input type="text" id="dkTrF_nama" placeholder="contoh: Sepatu baru"></div>
+    <div class="dk-fg"><label>Harga (Rp)</label><input type="number" id="dkTrF_harga" placeholder="500000" min="1000"></div>
+    <div class="dk-modal-actions">
+      <button class="dk-btn-cancel" onclick="dkCloseModal('dkTargetModal')">Batal</button>
+      <button class="dk-btn-primary" onclick="dkSaveTarget()"><i class="ti ti-check" aria-hidden="true"></i> Simpan</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const DK_USERS={caca:{password:'12345',role:'user',name:'Caca'},admin:{password:'admin123',role:'admin',name:'Admin'}};
+let dkUser=null,dkEditArusIdx=null,dkEditTabIdx=null,dkArusPage=1,dkTabPage=1;
+const DK_PER_PAGE=8;
+
+const DK_DEFAULT_ARUS=[
+  {id:1,tanggal:'2026-06-15',jenis:'Uang Saku Bulanan',tipe:'Pemasukan',nominal:350000},
+  {id:2,tanggal:'2026-06-17',jenis:'Soto Makan Siang di Sekolah',tipe:'Pengeluaran',nominal:10000}
+];
+const DK_DEFAULT_TAB=[
+  {id:1,bulan:'Mei',jenis:'Dana Abadi',nominal:100000},
+  {id:2,bulan:'Juni',jenis:'Tabungan dari Uang Saku Bulanan',nominal:100000}
+];
+const DK_DEFAULT_TARGET=[];
+
+function dkLoad(key,def){try{const v=localStorage.getItem(key);return v?JSON.parse(v):JSON.parse(JSON.stringify(def));}catch{return JSON.parse(JSON.stringify(def));}}
+function dkSave(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch{}}
+
+let dkArusData=dkLoad('caca_dk_arus',DK_DEFAULT_ARUS);
+let dkTabData=dkLoad('caca_dk_tab',DK_DEFAULT_TAB);
+let dkTargetData=dkLoad('caca_dk_target',DK_DEFAULT_TARGET);
+
+function dkSaveAll(){dkSave('caca_dk_arus',dkArusData);dkSave('caca_dk_tab',dkTabData);dkSave('caca_dk_target',dkTargetData);}
+
+function dkLogin(){
+  const u=document.getElementById('dkLoginUser').value.trim().toLowerCase();
+  const p=document.getElementById('dkLoginPass').value;
+  const err=document.getElementById('dkLoginError');
+  if(DK_USERS[u]&&DK_USERS[u].password===p){
+    dkUser={username:u,...DK_USERS[u]};
+    document.getElementById('dkLoginPage').style.display='none';
+    document.getElementById('dkAppWrap').style.display='block';
+    document.getElementById('dkSidebarUser').textContent='Halo, '+dkUser.name+'!';
+    document.getElementById('dkGreetTitle').textContent='Halo '+dkUser.name+' 🌟';
+    if(dkUser.role==='admin')document.getElementById('dkAdminNav').style.display='block';
+    dkRefreshAll();
+  } else {
+    err.style.display='block';
+    err.textContent='Nama pengguna atau password salah.';
+  }
+}
+
+function dkLogout(){
+  dkUser=null;
+  document.getElementById('dkAppWrap').style.display='none';
+  document.getElementById('dkLoginPage').style.display='flex';
+}
+
+function dkShowPage(id,btn){
+  document.querySelectorAll('.dk-page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.dk-nav').forEach(n=>n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(id==='dkAdminPage')dkRefreshAdmin();
+}
+
+function dkFmtRp(n){return'Rp'+Math.round(n).toLocaleString('id-ID')}
+function dkFmtDate(s){if(!s)return'';const d=new Date(s);return d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});}
+
+function dkCalcSaldo(){
+  let s=0;
+  return dkArusData.map(r=>{
+    if(r.tipe==='Pemasukan')s+=r.nominal;else s-=r.nominal;
+    return s;
+  });
+}
+
+function dkGetTotals(){
+  let income=0,expense=0;
+  dkArusData.forEach(r=>{if(r.tipe==='Pemasukan')income+=r.nominal;else expense+=r.nominal;});
+  const savings=dkTabData.reduce((a,r)=>a+r.nominal,0);
+  const saldoArr=dkCalcSaldo();
+  const saldo=saldoArr.length?saldoArr[saldoArr.length-1]:0;
+  return{income,expense,savings,saldo};
+}
+
+let dkBarChartInst=null,dkLineChartInst=null,dkPieChartInst=null,dkTabChartInst=null;
+
+function dkRefreshAll(){
+  dkRefreshKPI();dkRefreshCharts();dkRenderArus();dkRenderTab();dkRenderTargets();dkUpdateTabFilter();
+}
+
+function dkRefreshKPI(){
+  const{income,expense,savings,saldo}=dkGetTotals();
+  const pctSave=income>0?((savings/income)*100):0;
+  const grid=document.getElementById('dkKpiGrid');
+  grid.innerHTML=`
+    <div class="dk-kpi" style="background:#3C3489"><div class="dk-kpi-label" style="color:#D5D1FB">Saldo saat ini</div><div class="dk-kpi-value" style="color:#fff">${dkFmtRp(saldo)}</div></div>
+    <div class="dk-kpi" style="background:#27500A"><div class="dk-kpi-label" style="color:#C0DD97">Total pemasukan</div><div class="dk-kpi-value" style="color:#fff">${dkFmtRp(income)}</div></div>
+    <div class="dk-kpi" style="background:#791F1F"><div class="dk-kpi-label" style="color:#F09595">Total pengeluaran</div><div class="dk-kpi-value" style="color:#fff">${dkFmtRp(expense)}</div></div>
+    <div class="dk-kpi" style="background:#72243E"><div class="dk-kpi-label" style="color:#ED93B1">Total tabungan</div><div class="dk-kpi-value" style="color:#fff">${dkFmtRp(savings)}</div></div>
+  `;
+  const sb=document.getElementById('dkStatusBar');
+  if(saldo>=300000){sb.style.background='#27500A';sb.style.color='#C0DD97';sb.textContent='🟢 Hebat! Kamu berhasil menjaga uang sakumu.';}
+  else if(saldo>=100000){sb.style.background='#633806';sb.style.color='#FAC775';sb.textContent='🟡 Bagus! Tetap semangat menabung ya.';}
+  else{sb.style.background='#791F1F';sb.style.color='#F09595';sb.textContent='🔴 Hati-hati, uang sakumu mulai menipis.';}
+  const sp=document.getElementById('dkSavingProgress');
+  sp.innerHTML=`<div class="dk-progress-label"><span>Persentase menabung</span><span>${pctSave.toFixed(1)}%</span></div><div class="dk-progress-track"><div class="dk-progress-fill" style="width:${Math.min(pctSave,100)}%;background:#ED93B1"></div></div>`;
+  const bd=document.getElementById('dkBadges');
+  let bs=[];
+  if(savings>=50000)bs.push('<span class="dk-badge" style="background:#633806;color:#FAC775">🥉 Penabung Pemula</span>');
+  if(savings>=150000)bs.push('<span class="dk-badge" style="background:#444441;color:#D3D1C7">🥈 Penabung Rajin</span>');
+  if(savings>=300000)bs.push('<span class="dk-badge" style="background:#412402;color:#FAC775">🥇 Master Menabung</span>');
+  bd.innerHTML=bs.length?bs.join(''):'<span style="font-size:15px;color:#A9A3E8">Mulai menabung untuk dapat prestasi!</span>';
+}
+
+function dkRefreshCharts(){
+  const{income,expense}=dkGetTotals();
+  const saldoArr=dkCalcSaldo();
+  const labels=dkArusData.map(r=>dkFmtDate(r.tanggal));
+  const gridColor='rgba(255,255,255,0.08)';
+  const tickColor='#A9A3E8';
+
+  if(dkBarChartInst)dkBarChartInst.destroy();
+  dkBarChartInst=new Chart(document.getElementById('dkBarChart'),{
+    type:'bar',
+    data:{labels:['Total'],datasets:[
+      {label:'Pemasukan',data:[income],backgroundColor:'#97C459'},
+      {label:'Pengeluaran',data:[expense],backgroundColor:'#E24B4A'}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{boxWidth:12,font:{size:13},color:tickColor}}},scales:{x:{ticks:{font:{size:13},color:tickColor},grid:{color:gridColor}},y:{ticks:{font:{size:12},color:tickColor,callback:v=>'Rp'+v.toLocaleString('id-ID')},grid:{color:gridColor}}}}
+  });
+
+  if(dkLineChartInst)dkLineChartInst.destroy();
+  dkLineChartInst=new Chart(document.getElementById('dkLineChart'),{
+    type:'line',
+    data:{labels,datasets:[{label:'Saldo',data:saldoArr,borderColor:'#AFA9EC',backgroundColor:'rgba(175,169,236,0.18)',tension:0.3,fill:true,pointRadius:5,pointBackgroundColor:'#7F77DD'}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:12},color:tickColor,maxRotation:30},grid:{color:gridColor}},y:{ticks:{font:{size:12},color:tickColor,callback:v=>'Rp'+v.toLocaleString('id-ID')},grid:{color:gridColor}}}}
+  });
+
+  const catMap={};
+  dkArusData.filter(r=>r.tipe==='Pengeluaran').forEach(r=>{catMap[r.jenis]=(catMap[r.jenis]||0)+r.nominal;});
+  const cats=Object.keys(catMap);
+  const pieColors=['#AFA9EC','#5DCAA5','#F0997B','#ED93B1','#85B7EB','#FAC775','#97C459'];
+  if(dkPieChartInst)dkPieChartInst.destroy();
+  if(cats.length){
+    dkPieChartInst=new Chart(document.getElementById('dkPieChart'),{
+      type:'doughnut',
+      data:{labels:cats,datasets:[{data:cats.map(c=>catMap[c]),backgroundColor:pieColors.slice(0,cats.length),borderColor:'#1C1A3A',borderWidth:2}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom',labels:{boxWidth:12,font:{size:12},color:tickColor}}}}
+    });
+  } else {
+    const ctx=document.getElementById('dkPieChart').getContext('2d');
+    ctx.clearRect(0,0,300,200);
+    ctx.fillStyle='#A9A3E8';ctx.font='15px sans-serif';ctx.textAlign='center';
+    ctx.fillText('Belum ada pengeluaran',150,100);
+  }
+
+  const months=dkTabData.map(r=>r.bulan);
+  const tabAmounts=dkTabData.map(r=>r.nominal);
+  if(dkTabChartInst)dkTabChartInst.destroy();
+  dkTabChartInst=new Chart(document.getElementById('dkTabChart'),{
+    type:'bar',
+    data:{labels:months,datasets:[{label:'Tabungan',data:tabAmounts,backgroundColor:'#5DCAA5'}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:13},color:tickColor},grid:{color:gridColor}},y:{ticks:{font:{size:12},color:tickColor,callback:v=>'Rp'+v.toLocaleString('id-ID')},grid:{color:gridColor}}}}
+  });
+}
+
+function dkGetFilteredArus(){
+  const q=document.getElementById('dkArusSearch').value.toLowerCase();
+  const f=document.getElementById('dkArusFilter').value;
+  return dkArusData.filter(r=>{
+    const matchQ=!q||r.jenis.toLowerCase().includes(q)||r.tanggal.includes(q);
+    const matchF=!f||r.tipe===f;
+    return matchQ&&matchF;
+  });
+}
+
+function dkRenderArus(){
+  const filtered=dkGetFilteredArus();
+  const total=filtered.length;
+  const pages=Math.max(1,Math.ceil(total/DK_PER_PAGE));
+  dkArusPage=Math.min(dkArusPage,pages);
+  const slice=filtered.slice((dkArusPage-1)*DK_PER_PAGE,dkArusPage*DK_PER_PAGE);
+  const saldoArr=dkCalcSaldo();
+  const tbody=document.getElementById('dkArusTbody');
+  tbody.innerHTML=slice.map(r=>{
+    const idx=dkArusData.indexOf(r);
+    const s=saldoArr[idx];
+    return`<tr>
+      <td>${dkFmtDate(r.tanggal)}</td>
+      <td>${r.jenis}</td>
+      <td>${r.tipe==='Pengeluaran'?'<span class="amt-neg">'+dkFmtRp(r.nominal)+'</span>':'-'}</td>
+      <td>${r.tipe==='Pemasukan'?'<span class="amt-pos">'+dkFmtRp(r.nominal)+'</span>':'-'}</td>
+      <td>${dkFmtRp(s)}</td>
+      <td style="white-space:nowrap">
+        <button class="dk-btn-icon" onclick="dkEditArus(${idx})" aria-label="Edit"><i class="ti ti-edit"></i></button>
+        <button class="dk-btn-icon" onclick="dkDeleteArus(${idx})" aria-label="Hapus" style="color:#F09595"><i class="ti ti-trash"></i></button>
+      </td>
+    </tr>`;
+  }).join('');
+  dkRenderPagination('dkArusPagination',dkArusPage,pages,p=>{dkArusPage=p;dkRenderArus();});
+}
+
+function dkRenderPagination(id,cur,total,cb){
+  const el=document.getElementById(id);
+  if(total<=1){el.innerHTML='';return;}
+  el.innerHTML=`
+    <button class="dk-page-btn" onclick="(${cb.toString()})(${cur-1})" ${cur<=1?'disabled':''}>Sebelumnya</button>
+    <span>Halaman ${cur} dari ${total}</span>
+    <button class="dk-page-btn" onclick="(${cb.toString()})(${cur+1})" ${cur>=total?'disabled':''}>Berikutnya</button>
+  `;
+}
+
+function dkUpdateTabFilter(){
+  const sel=document.getElementById('dkTabFilter');
+  const months=[...new Set(dkTabData.map(r=>r.bulan))];
+  sel.innerHTML='<option value="">Semua bulan</option>'+months.map(m=>`<option>${m}</option>`).join('');
+}
+
+function dkGetFilteredTab(){
+  const q=document.getElementById('dkTabSearch').value.toLowerCase();
+  const f=document.getElementById('dkTabFilter').value;
+  return dkTabData.filter(r=>{
+    const matchQ=!q||r.jenis.toLowerCase().includes(q)||r.bulan.toLowerCase().includes(q);
+    const matchF=!f||r.bulan===f;
+    return matchQ&&matchF;
+  });
+}
+
+function dkRenderTab(){
+  const filtered=dkGetFilteredTab();
+  const total=filtered.length;
+  const pages=Math.max(1,Math.ceil(total/DK_PER_PAGE));
+  dkTabPage=Math.min(dkTabPage,pages);
+  const slice=filtered.slice((dkTabPage-1)*DK_PER_PAGE,dkTabPage*DK_PER_PAGE);
+  const tbody=document.getElementById('dkTabTbody');
+  tbody.innerHTML=slice.map(r=>{
+    const idx=dkTabData.indexOf(r);
+    return`<tr>
+      <td>${r.bulan}</td>
+      <td>${r.jenis}</td>
+      <td><span class="amt-pos">${dkFmtRp(r.nominal)}</span></td>
+      <td>
+        <button class="dk-btn-icon" onclick="dkEditTab(${idx})" aria-label="Edit"><i class="ti ti-edit"></i></button>
+        <button class="dk-btn-icon" onclick="dkDeleteTab(${idx})" aria-label="Hapus" style="color:#F09595"><i class="ti ti-trash"></i></button>
+      </td>
+    </tr>`;
+  }).join('');
+  dkRenderPagination('dkTabPagination',dkTabPage,pages,p=>{dkTabPage=p;dkRenderTab();});
+}
+
+function dkOpenArusModal(idx){
+  dkEditArusIdx=idx!=null?idx:null;
+  const m=dkEditArusIdx!=null?dkArusData[dkEditArusIdx]:null;
+  document.getElementById('dkArusModalTitle').textContent=m?'Edit transaksi':'Tambah transaksi';
+  document.getElementById('dkAF_tanggal').value=m?m.tanggal:new Date().toISOString().slice(0,10);
+  document.getElementById('dkAF_jenis').value=m?m.jenis:'';
+  document.getElementById('dkAF_tipe').value=m?m.tipe:'Pemasukan';
+  document.getElementById('dkAF_nominal').value=m?m.nominal:'';
+  document.getElementById('dkArusModal').style.display='flex';
+}
+
+function dkSaveArus(){
+  const tanggal=document.getElementById('dkAF_tanggal').value;
+  const jenis=document.getElementById('dkAF_jenis').value.trim();
+  const tipe=document.getElementById('dkAF_tipe').value;
+  const nominal=parseFloat(document.getElementById('dkAF_nominal').value)||0;
+  if(!tanggal||!jenis||nominal<=0)return;
+  if(dkEditArusIdx!=null){
+    dkArusData[dkEditArusIdx]={...dkArusData[dkEditArusIdx],tanggal,jenis,tipe,nominal};
+  } else {
+    dkArusData.push({id:Date.now(),tanggal,jenis,tipe,nominal});
+    dkArusData.sort((a,b)=>a.tanggal.localeCompare(b.tanggal));
+  }
+  dkSaveAll();dkCloseModal('dkArusModal');dkRefreshAll();
+}
+
+function dkEditArus(idx){dkOpenArusModal(idx);}
+function dkDeleteArus(idx){if(confirm('Hapus data ini?')){dkArusData.splice(idx,1);dkSaveAll();dkRefreshAll();}}
+
+function dkOpenTabModal(idx){
+  dkEditTabIdx=idx!=null?idx:null;
+  const m=dkEditTabIdx!=null?dkTabData[dkEditTabIdx]:null;
+  document.getElementById('dkTabModalTitle').textContent=m?'Edit tabungan':'Tambah tabungan';
+  document.getElementById('dkTF_bulan').value=m?m.bulan:'';
+  document.getElementById('dkTF_jenis').value=m?m.jenis:'';
+  document.getElementById('dkTF_nominal').value=m?m.nominal:'';
+  document.getElementById('dkTabModal').style.display='flex';
+}
+
+function dkSaveTab(){
+  const bulan=document.getElementById('dkTF_bulan').value.trim();
+  const jenis=document.getElementById('dkTF_jenis').value.trim();
+  const nominal=parseFloat(document.getElementById('dkTF_nominal').value)||0;
+  if(!bulan||!jenis||nominal<=0)return;
+  if(dkEditTabIdx!=null){
+    dkTabData[dkEditTabIdx]={...dkTabData[dkEditTabIdx],bulan,jenis,nominal};
+  } else {
+    dkTabData.push({id:Date.now(),bulan,jenis,nominal});
+  }
+  dkSaveAll();dkCloseModal('dkTabModal');dkRefreshAll();dkUpdateTabFilter();
+}
+
+function dkEditTab(idx){dkOpenTabModal(idx);}
+function dkDeleteTab(idx){if(confirm('Hapus tabungan ini?')){dkTabData.splice(idx,1);dkSaveAll();dkRefreshAll();}}
+
+function dkOpenTargetModal(){
+  document.getElementById('dkTrF_nama').value='';
+  document.getElementById('dkTrF_harga').value='';
+  document.getElementById('dkTargetModal').style.display='flex';
+}
+
+function dkSaveTarget(){
+  const nama=document.getElementById('dkTrF_nama').value.trim();
+  const harga=parseFloat(document.getElementById('dkTrF_harga').value)||0;
+  if(!nama||harga<=0)return;
+  dkTargetData.push({id:Date.now(),nama,harga});
+  dkSaveAll();dkCloseModal('dkTargetModal');dkRenderTargets();
+}
+
+function dkDeleteTarget(idx){if(confirm('Hapus target ini?')){dkTargetData.splice(idx,1);dkSaveAll();dkRenderTargets();}}
+
+function dkRenderTargets(){
+  const{savings}=dkGetTotals();
+  const container=document.getElementById('dkTargetList');
+  if(!dkTargetData.length){
+    container.innerHTML='<div style="background:#1C1A3A;border:1px solid #322F5C;border-radius:18px;padding:2.25rem;text-align:center;color:#A9A3E8;font-size:16px">Belum ada target impian. Tambahkan target pertamamu!</div>';
+    return;
+  }
+  container.innerHTML=dkTargetData.map((t,i)=>{
+    const pct=Math.min((savings/t.harga)*100,100);
+    const sisa=Math.max(t.harga-savings,0);
+    const tabPerBulan=dkTabData.length>0?savings/dkTabData.length:0;
+    const bulanLeft=tabPerBulan>0?Math.ceil(sisa/tabPerBulan):null;
+    const done=savings>=t.harga;
+    return`<div class="dk-target-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+        <div>
+          <div style="font-size:19px;font-weight:500;color:#fff">${done?'🏆 ':'🎯 '}${t.nama}${done?' 🎉':''}</div>
+          <div style="font-size:15px;color:#A9A3E8;margin-top:4px">Target: ${dkFmtRp(t.harga)}</div>
+        </div>
+        <button class="dk-btn-icon" onclick="dkDeleteTarget(${i})" aria-label="Hapus target" style="color:#F09595"><i class="ti ti-trash"></i></button>
+      </div>
+      <div class="dk-progress-label"><span>${dkFmtRp(Math.min(savings,t.harga))} terkumpul</span><span>${pct.toFixed(1)}%</span></div>
+      <div class="dk-progress-track"><div class="dk-progress-fill" style="width:${pct}%;background:${done?'#97C459':'#ED93B1'}"></div></div>
+      <div style="margin-top:12px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:#C7C2EE">
+        <span>Sisa: <strong style="color:#fff">${dkFmtRp(sisa)}</strong></span>
+        ${bulanLeft?`<span>Estimasi: <strong style="color:#fff">~${bulanLeft} bulan lagi</strong></span>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function dkRefreshAdmin(){
+  document.getElementById('dkAdminTotalTx').textContent=dkArusData.length;
+  document.getElementById('dkAdminTotalTab').textContent=dkTabData.length;
+  document.getElementById('dkAdminTotalTarget').textContent=dkTargetData.length;
+}
+
+function dkExportData(){
+  const d=JSON.stringify({arus:dkArusData,tabungan:dkTabData,target:dkTargetData},null,2);
+  const a=document.createElement('a');
+  a.href='data:application/json,'+encodeURIComponent(d);
+  a.download='laporan_keuangan_caca.json';a.click();
+}
+
+function dkResetData(){
+  if(confirm('Reset semua data ke awal?')){
+    dkArusData=JSON.parse(JSON.stringify(DK_DEFAULT_ARUS));
+    dkTabData=JSON.parse(JSON.stringify(DK_DEFAULT_TAB));
+    dkTargetData=[];
+    dkSaveAll();dkRefreshAll();dkRefreshAdmin();
+  }
+}
+
+function dkCloseModal(id){document.getElementById(id).style.display='none';}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){['dkArusModal','dkTabModal','dkTargetModal'].forEach(dkCloseModal);}});
+['dkArusModal','dkTabModal','dkTargetModal'].forEach(id=>{
+  document.getElementById(id).addEventListener('click',e=>{if(e.target===document.getElementById(id))dkCloseModal(id);});
+});
+</script>
